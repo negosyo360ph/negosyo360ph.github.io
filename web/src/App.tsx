@@ -32,9 +32,11 @@ export default function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined)
 
   useEffect(() => {
-    const id = readSession()
-    if (!id) return setUser(null)
-    db.users.get(id).then((u) => setUser(u && u.active ? u : null))
+    readSession().then(async (id) => {
+      if (!id) return setUser(null)
+      const u = await db.users.get(id)
+      setUser(u && u.active ? u : null)
+    })
   }, [])
 
   const lock = useCallback(() => {
@@ -63,11 +65,11 @@ export default function App() {
   }
 
   if (!business || userCount === 0) {
-    return <Onboarding onDone={(u) => { saveSession(u.id!); setUser(u) }} />
+    return <Onboarding onDone={async (u) => { await saveSession(u.id!); setUser(u) }} />
   }
 
   if (!user) {
-    return <Lock business={business} onUnlock={(u) => { saveSession(u.id!); setUser(u) }} />
+    return <Lock business={business} onUnlock={async (u) => { await saveSession(u.id!); setUser(u) }} />
   }
 
   return (

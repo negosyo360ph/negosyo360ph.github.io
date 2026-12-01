@@ -159,7 +159,7 @@ function Ledger({ customerId, onClose, onEdit }: { customerId: number; onClose: 
   return (
     <Modal open onClose={onClose} title={c.name}>
       <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
-        {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1 text-brand-700"><Phone size={14} /> {c.phone}</a>}
+        {c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, '')}`} className="flex items-center gap-1 text-brand-700"><Phone size={14} /> {c.phone}</a>}
         {c.address && <span>{c.address}</span>}
         <button className="ml-auto flex items-center gap-1 font-medium text-slate-600" onClick={() => onEdit(c)}><Pencil size={14} /> Edit</button>
       </div>

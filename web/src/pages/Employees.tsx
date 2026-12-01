@@ -5,6 +5,7 @@ import { db, logAudit, type Attendance, type Employee } from '../db'
 import { useSession } from '../lib/session'
 import { dayKey, money, round2 } from '../lib/format'
 import { downloadFile } from '../lib/backup'
+import { safeText } from '../lib/exporters'
 import { Badge, Card, Empty, Modal, Stat } from '../components/ui'
 
 const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' }) : '—')
@@ -168,7 +169,7 @@ function Report({ employees }: { employees: Employee[] }) {
     const names = new Map(employees.map((e) => [e.id!, e.name]))
     const lines = [['Date', 'Employee', 'Time in', 'Time out', 'Hours', 'Note'].join(',')]
     for (const a of [...data.att].sort((x, y) => x.date.localeCompare(y.date)))
-      lines.push([a.date, names.get(a.employeeId) ?? '', time(a.timeIn), time(a.timeOut), hours(a).toFixed(2), a.note ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      lines.push([a.date, names.get(a.employeeId) ?? '', time(a.timeIn), time(a.timeOut), hours(a).toFixed(2), a.note ?? ''].map((v) => `"${safeText(String(v)).replace(/"/g, '""')}"`).join(','))
     downloadFile(`${business.name.replace(/\W+/g, '-').toLowerCase()}-attendance-${month}.csv`, lines.join('\n'), 'text/csv')
   }
 

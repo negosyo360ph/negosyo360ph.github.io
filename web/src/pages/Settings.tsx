@@ -74,7 +74,7 @@ function BackupCard() {
           return (
             <>
               <p className="text-sm text-slate-600"><b>{s.business}</b>, saved {dateTime(s.exportedAt)}</p>
-              <p className="mt-1 text-sm text-slate-600">{s.products} products • {s.sales} sales • {s.customers} customers • {s.expenses} expenses • {s.employees} employees</p>
+              <p className="mt-1 text-sm text-slate-600">{s.products} products • {s.sales} sales • {s.customers} customers • {s.expenses} expenses{s.dropped ? ` • ${s.dropped} damaged records will be skipped` : ''} • {s.employees} employees</p>
               <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">Everything currently on this device will be replaced. Download a backup of the current data first if you might need it. User accounts and PINs come from the backup.</p>
               <label className="label mt-3" htmlFor="cf">Type <b>RESTORE</b> to confirm</label>
               <input id="cf" className="input" value={confirmText} onChange={(e) => setConfirmText(e.target.value)} />

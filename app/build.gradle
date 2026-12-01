@@ -12,17 +12,19 @@ android {
         versionCode runNo
         versionName "0.1.${runNo}"
     }
+    // The signing key is never stored in this public repo. The build workflow writes it from the
+    // encrypted GitHub secrets N360_KEYSTORE_B64 and N360_KEYSTORE_PASSWORD.
+    def ksPass = System.getenv('N360_KEYSTORE_PASSWORD')
     signingConfigs {
-        pilot {
-            storeFile file('n360-release.jks')
-            storePassword 'n360pilot'
+        release {
+            storeFile file('release.jks')
+            storePassword ksPass
             keyAlias 'n360'
-            keyPassword 'n360pilot'
+            keyPassword ksPass
         }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.pilot }
-        debug { signingConfig signingConfigs.pilot }
+        release { minifyEnabled false; signingConfig signingConfigs.release }
     }
     sourceSets { main { assets.srcDirs = ['../docs/app'] } }
     compileOptions {

@@ -162,7 +162,7 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
           return (
             <>
               <p className="text-sm text-slate-600"><b>{s.business}</b>, saved {new Date(s.exportedAt).toLocaleString('en-PH')}</p>
-              <p className="mt-2 text-sm text-slate-600">{s.products} products • {s.sales} sales • {s.customers} customers • {s.expenses} expenses</p>
+              <p className="mt-2 text-sm text-slate-600">{s.products} products • {s.sales} sales • {s.customers} customers • {s.expenses} expenses{s.dropped ? ` • ${s.dropped} damaged records will be skipped` : ''}</p>
               <p className="mt-3 text-sm text-slate-500">You'll unlock with the same PIN used when this backup was made.</p>
               <button className="btn-primary mt-4 w-full" disabled={busy} onClick={doRestore}>Restore</button>
             </>

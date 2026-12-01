@@ -23,11 +23,31 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Load signing key from encrypted secrets
+        env:
+          KS_B64: ${{ secrets.N360_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.N360_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Add the N360_KEYSTORE_B64 and N360_KEYSTORE_PASSWORD secrets (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > app/release.jks
+
       - name: Build APK
+        env:
+          N360_KEYSTORE_PASSWORD: ${{ secrets.N360_KEYSTORE_PASSWORD }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Negosyo360.apk
+      - name: Remove signing key from the runner
+        if: always()
+        run: rm -f app/release.jks
+
+      - name: Rename APK and compute checksum
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Negosyo360.apk
+          sha256sum Negosyo360.apk | tee Negosyo360.apk.sha256
+          echo "APK_SHA256=$(cut -d' ' -f1 Negosyo360.apk.sha256)" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -39,9 +59,14 @@ jobs:
         with:
           tag_name: v0.1.${{ github.run_number }}
           name: Negosyo360 v0.1.${{ github.run_number }}
-          files: Negosyo360.apk
+          files: |
+            Negosyo360.apk
+            Negosyo360.apk.sha256
           make_latest: true
           body: |
             Download **Negosyo360.apk** on your Android phone and open it to install
             (allow "Install unknown apps" for your browser or file manager when asked).
-            Pilot build: data is saved on the phone and works offline. Use Account > Backup to keep a copy.
+            Data is saved on the phone and works offline. Use Settings & Backup to keep a copy.
+
+            Only download Negosyo360 from negosyo360ph.github.io or this GitHub page.
+            SHA-256 of Negosyo360.apk: `${{ env.APK_SHA256 }}`

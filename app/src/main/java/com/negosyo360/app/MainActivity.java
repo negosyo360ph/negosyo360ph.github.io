@@ -64,7 +64,11 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
-        s.setAllowContentAccess(true);
+        s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        s.setGeolocationEnabled(false);
+        s.setSaveFormData(false);
         s.setTextZoom(100);
 
         web.addJavascriptInterface(new Bridge(), "N360Android");
@@ -166,6 +170,12 @@ public class MainActivity extends Activity {
         }
 
         private String saveBytes(String name, byte[] data, String mime) {
+            // Keep only a plain file name: no folders, no "..", nothing outside Downloads.
+            name = name == null ? "negosyo360-file" : name.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_").replaceAll("^\\.+", "");
+            if (name.isEmpty()) name = "negosyo360-file";
+            if (name.length() > 120) name = name.substring(name.length() - 120);
+            if (mime == null || !mime.matches("[a-z]+/[a-z0-9.+-]+")) mime = "application/octet-stream";
+            if (data.length > 60 * 1024 * 1024) return "File is too large to save.";
             try {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues cv = new ContentValues();

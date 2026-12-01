@@ -3,6 +3,9 @@ import { downloadFile } from './backup'
 
 /** Free, offline exporters: CSV (built in), Excel (write-excel-file, MIT), PDF (jsPDF, MIT), print (browser/Android). */
 
+/** Stops spreadsheet formula injection: text that starts with = + - @ is kept as plain text. */
+export const safeText = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v)
+
 const peso = (n: number) => n.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 export const fmtCell = (v: Cell, c?: Column) => (typeof v === 'number' ? (c?.kind === 'money' ? peso(v) : v.toLocaleString('en-PH', { maximumFractionDigits: 2 })) : v)
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -28,7 +31,7 @@ async function saveBlob(name: string, blob: Blob): Promise<string> {
 }
 
 export function toCsv(r: Report, business: string): string {
-  const q = (v: Cell) => (typeof v === 'number' ? String(v) : `"${String(v).replace(/"/g, '""')}"`)
+  const q = (v: Cell) => (typeof v === 'number' ? String(v) : `"${safeText(String(v)).replace(/"/g, '""')}"`)
   const lines = [[business], [r.title], [r.period], []].map((l) => l.map(q).join(','))
   for (const s of r.summary) lines.push([q(s.label), q(s.value)].join(','))
   for (const t of r.tables) {
@@ -54,7 +57,7 @@ export async function exportExcel(reports: Report[], business: string, name: str
   }
   const cell = (v: Cell, c?: Column, bold = false) =>
     typeof v === 'number' ? { value: v, type: Number, format: c?.kind === 'money' ? '#,##0.00' : '#,##0.##', fontWeight: bold ? 'bold' as const : undefined }
-      : { value: v, type: String, fontWeight: bold ? 'bold' as const : undefined }
+      : { value: safeText(v), type: String, fontWeight: bold ? 'bold' as const : undefined }
   const sheets = reports.flatMap((r) => {
     const summary = {
       sheet: sheetName(r.title),
