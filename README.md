@@ -34,9 +34,11 @@ Commit and push to `main`: GitHub Pages updates `/app/` and the workflow builds 
 - Dashboard: sales today/month, estimated profit, expenses, cash on hand, customer utang, best sellers, low stock, 14-day trend, payment mix
 - Offline engine (own service worker), installable PWA, update banner
 - Backup/restore to a local file, sample store data
+- POS / Sales: product grid with categories, search, barcode (typed or camera via the built-in BarcodeDetector), cart with quantities and ₱/% discount, Cash with change, GCash / Maya / bank with reference no., Utang with customer and due date, printable receipt, sales history by day, cancellation with reason that restores stock
+- Inventory: products, categories, price and cost with margin, stock-in, stock-out, count adjustment, damaged goods, low-stock thresholds, per-product stock history, hide discontinued items
 
 ## Next modules
-POS / Sales → Inventory → Expenses → Customer utang → Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
+Expenses → Customer utang → Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
 
 ## Install the APK
 Open the latest release on an Android phone, download `Negosyo360.apk`, and allow "Install unknown apps" when asked.

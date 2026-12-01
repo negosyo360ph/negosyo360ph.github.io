@@ -10,6 +10,8 @@ import Shell from './components/Shell'
 import Dashboard from './pages/Dashboard'
 import Settings from './pages/Settings'
 import ComingSoon from './pages/ComingSoon'
+import Pos from './pages/Pos'
+import Inventory from './pages/Inventory'
 
 const IDLE_LOCK_MS = 15 * 60 * 1000
 
@@ -63,8 +65,8 @@ export default function App() {
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<Dashboard />} />
-            <Route path="pos" element={<ComingSoon module="pos" />} />
-            <Route path="inventory" element={<ComingSoon module="inventory" />} />
+            <Route path="pos" element={<Pos />} />
+            <Route path="inventory" element={<Inventory />} />
             <Route path="expenses" element={<ComingSoon module="expenses" />} />
             <Route path="utang" element={<ComingSoon module="utang" />} />
             <Route path="suppliers" element={<ComingSoon module="suppliers" />} />
