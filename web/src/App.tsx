@@ -7,6 +7,8 @@ import { SessionContext, useSession, type Business } from './lib/session'
 import { defaultModules, guessTypeId, type ModuleKey, type Modules } from './lib/businessTypes'
 import Utang from './pages/Utang'
 import Expenses from './pages/Expenses'
+import Suppliers from './pages/Suppliers'
+import Employees from './pages/Employees'
 import Onboarding from './pages/Onboarding'
 import Lock from './pages/Lock'
 import Shell from './components/Shell'
@@ -78,8 +80,8 @@ export default function App() {
             <Route path="inventory" element={<Mod k="inventory"><Inventory /></Mod>} />
             <Route path="expenses" element={<Mod k="expenses"><Expenses /></Mod>} />
             <Route path="utang" element={<Mod k="utang"><Utang /></Mod>} />
-            <Route path="suppliers" element={<Mod k="suppliers"><ComingSoon module="suppliers" /></Mod>} />
-            <Route path="employees" element={<Mod k="employees"><ComingSoon module="employees" /></Mod>} />
+            <Route path="suppliers" element={<Mod k="suppliers"><Suppliers /></Mod>} />
+            <Route path="employees" element={<Mod k="employees"><Employees /></Mod>} />
             <Route path="reports" element={<Mod k="reports"><ComingSoon module="reports" /></Mod>} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />

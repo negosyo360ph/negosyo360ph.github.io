@@ -24,7 +24,7 @@ const BOTTOM_PREF = ['/', '/pos', '/inventory', '/utang', '/expenses', '/reports
 
 export default function Shell() {
   const { business, user, lock, modules } = useSession()
-  const nav = NAV.filter((n) => !n.module || modules[n.module])
+  const nav = NAV.filter((n) => (!n.module || modules[n.module]) && !(user.role === 'cashier' && n.module === 'suppliers'))
   const bottom = BOTTOM_PREF.filter((p) => nav.some((n) => n.to === p)).slice(0, 4)
   const pwa = usePwa()
   const [open, setOpen] = useState(false)

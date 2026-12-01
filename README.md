@@ -43,10 +43,12 @@ products (with stock) or services (no stock). Owners can switch modules on/off a
 - Products and services: services (haircut, wash & fold, repair labor) sell through POS without stock
 - Customer utang: balances, payments applied oldest-first, overdue tracking, manual utang (e.g. old notebook balance), customer ledger, utang limit warning in POS, reminder message via the share sheet (no SMS fees)
 - Expenses: categories, paid from cash/GCash/Maya/bank, edit/delete with audit, monthly breakdown; cash drawer (opening cash, cash in, cash out)
+- Suppliers: directory, purchase orders (fill from low-stock list, send via share sheet), receive into stock with short deliveries and new costs, pay on delivery or later, balance owed per supplier
+- Employees: profiles, time-in/time-out board, time corrections with audit, monthly report (days, hours, average time-in, estimated wages, sales by linked cashier account), attendance CSV
 - Inventory: products, categories, price and cost with margin, stock-in, stock-out, count adjustment, damaged goods, low-stock thresholds, per-product stock history, hide discontinued items
 
 ## Next modules
-Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
+Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
 
 ## Install the APK
 Open the latest release on an Android phone, download `Negosyo360.apk`, and allow "Install unknown apps" when asked.

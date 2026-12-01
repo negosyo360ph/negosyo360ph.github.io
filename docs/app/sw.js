@@ -1,6 +1,6 @@
 /* Negosyo360 offline engine — generated at build time. No paid services. */
-const VERSION = 'n360-mx4i2t09'
-const PRECACHE = ["./","./assets/index-DX1u-FQs.js","./assets/index-Vv7Jotmh.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png"]
+const VERSION = 'n360-mx4iio48'
+const PRECACHE = ["./","./assets/index-tOB2yKgA.js","./assets/index-CLWjI58b.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)))
