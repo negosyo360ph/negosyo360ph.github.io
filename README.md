@@ -3,35 +3,40 @@
 **Your business. Your numbers. Your growth.**
 An all-in-one business app for Philippine small businesses (sari-sari stores, retail shops, food businesses, online sellers, resellers, freelancers) by Jessie Cajandab.
 
+## The ₱0 rule
+If it requires payment to develop, operate, or use, it is not included. No cloud database, no sync server,
+no paid APIs, no SMS, no payment gateway, no subscriptions, no paid domain or hosting. Everything runs on the
+device; the owner keeps their own backup files.
+
 ## What's in this repo
 
 | Path | What it is |
 |---|---|
-| `docs/index.html` | Landing page (GitHub Pages) with the APK download |
-| `docs/app/` | The app itself (HTML/JS, works offline). Also usable in a browser at `/app/` |
-| `app/` | Android shell (WebView) that packages `docs/app` as an APK, with camera access for barcode scanning, saving backups to Downloads, and the share sheet |
+| `web/` | Source of the app: React + TypeScript + Vite, Tailwind CSS, Lucide icons, Recharts, Dexie.js (IndexedDB) |
+| `docs/app/` | The built app served by GitHub Pages at `/app/`, installable as a PWA and packaged into the APK |
+| `docs/classic/` | The previous pilot app (Phase 1–2), kept so existing pilot data can still be opened and backed up |
+| `docs/index.html` | Landing page with the APK download |
+| `app/` | Android WebView shell that packages `docs/app` as an APK (save-to-Downloads bridge, back button, camera) |
 | `.github/workflows/build-apk.yml` | Builds `Negosyo360.apk` on every push to `main` and publishes it as a GitHub Release |
 
-## Phase 1 (this version), offline-first pilot
-- Business setup on first open, optional 4-digit PIN, sample store for demos
-- Sales / POS: tap or scan items, discount, Cash (with change), GCash, Maya, Bank (with reference no.), Utang; receipts; refunds
-- Products: add / edit / delete, barcode (camera or typed), stock in with suggested quantity, stock forecast from daily sales, low-stock and slow-moving filters
-- Expenses by category; stock purchases are tracked as cash out but not double-counted against profit (cost is counted when items sell)
-- Cash drawer per day: opening cash, cash sales, cash utang payments, cash expenses, withdrawals, count and short/over
-- Utang: from sales or added manually, due dates, partial payments, reminder via share sheet
-- Reports: P&L (today / yesterday / 7 days / this month), 8-day chart, sales by payment, top and slow products, staff sales and commission, attendance
-- Business health score and alerts; "Ask Negosyo" answers computed from the store's own data
-- Backup / restore (JSON) and sales export (CSV)
+## Update the live app
+```
+cd web
+npm install
+npm run build
+rm -rf ../docs/app && cp -r dist ../docs/app
+```
+Commit and push to `main`: GitHub Pages updates `/app/` and the workflow builds a new APK.
 
-Data is stored on the device (localStorage). Back up regularly.
+## Built so far (new ₱0 version)
+- Foundation: first-time setup, owner/manager/cashier accounts with hashed PINs, auto-lock, audit log
+- Local database for every module (sales, inventory, expenses, utang, suppliers, employees, attendance)
+- Dashboard: sales today/month, estimated profit, expenses, cash on hand, customer utang, best sellers, low stock, 14-day trend, payment mix
+- Offline engine (own service worker), installable PWA, update banner
+- Backup/restore to a local file, sample store data
 
-## Phase 2 (in progress)
-- Done: customers (purchase history, visits, utang, contact), suppliers, purchase orders (create from restock list, send by share sheet, receive into stock, pay now or later), printable receipts (Android print / browser print)
-- Next: Supabase accounts and cloud sync (offline queue + sync without duplicates), multi-user and multi-branch
-
-## Next phases
-- Phase 3: AI assistant via an AI API, sales and stock forecasting, automated insights
-- Phase 4: online ordering, loyalty, payments (PayMongo/Xendit for GCash/Maya QR), financing referrals
+## Next modules
+POS / Sales → Inventory → Expenses → Customer utang → Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
 
 ## Install the APK
 Open the latest release on an Android phone, download `Negosyo360.apk`, and allow "Install unknown apps" when asked.
