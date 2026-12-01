@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Negosyo360: Your business. Your numbers. Your growth.</title>
-<meta name="description" content="Negosyo360 is a free business app for sari-sari stores, small shops, online sellers and freelancers in the Philippines. Record sales, track stock, expenses, utang and staff on your phone, even offline.">
-<link rel="icon" href="favicon.png">
+<meta name="description" content="Negosyo360 is a free, offline business app for Filipino MSMEs: sales and POS, stock, utang, expenses, suppliers, staff attendance and reports. No subscription, no ads, no sign-up.">
+<meta property="og:title" content="Negosyo360: free business app for Filipino MSMEs">
+<meta property="og:description" content="Sales, stock, utang, expenses, suppliers, staff and reports in one free app. Works offline. Your data stays on your phone.">
+<meta property="og:image" content="https://negosyo360ph.github.io/img/og.jpg">
+<meta property="og:url" content="https://negosyo360ph.github.io/">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="app/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +47,13 @@ nav a{color:var(--ink-2);font-weight:600;font-size:14px;text-decoration:none}
 .lead{font-size:18px;color:var(--ink-2);max-width:52ch;margin:16px 0 24px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .small{font-size:13px;color:var(--ink-2);margin-top:12px}
-.phone{justify-self:center;width:270px;background:var(--ink);border-radius:36px;padding:9px;box-shadow:0 30px 60px -22px rgba(18,64,106,.55)}
+.phone{justify-self:center;width:250px;background:var(--ink);border-radius:38px;padding:9px;box-shadow:0 30px 60px -22px rgba(18,64,106,.55)}
+.phone img{display:block;width:100%;border-radius:30px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.shots figure{margin:0}.shots img{width:100%;border-radius:22px;border:6px solid var(--ink);display:block}.shots figcaption{font-weight:700;margin-top:10px;text-align:center}
+.types{display:flex;flex-wrap:wrap;gap:8px}.types span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px}
+.types b{display:block;width:100%;margin:10px 0 2px;color:var(--brand);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.badges span{background:#fff;border:1px solid var(--line);color:#0f766e;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.badges span.hot{background:#f59e0b;border-color:#f59e0b;color:#1c1917}
+@media (max-width:900px){.shots{grid-template-columns:1fr 1fr}}
 .phone .s{background:var(--bg);border-radius:28px;padding:16px 13px;display:flex;flex-direction:column;gap:9px;font-size:12px}
 .phone .big{background:var(--brand);color:#fff;border-radius:16px;padding:13px}
 .phone .big b{font-family:var(--display);font-size:24px;display:block}
@@ -76,64 +87,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header><div class="wrap">
   <a class="logo" href="./"><img src="app/icons/icon-192.png" alt=""><span>Negosyo<b>360</b></span></a>
-  <nav aria-label="Sections"><a href="#features">Features</a><a href="#why">Why Negosyo360</a><a href="#install">How to install</a></nav>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#for">Who it's for</a><a href="#why">Why Negosyo360</a><a href="#install">How to install</a></nav>
   <a class="btn btn-dark" style="padding:9px 14px;font-size:14px" href="app/" data-goatcounter-click="open-web-app-header">Open web app</a>
 </div></header>
 
 <div class="hero"><div class="wrap">
   <div>
-    <span class="eyebrow">Free pilot for Philippine small businesses</span>
+    <div class="badges"><span class="hot">₱0 forever</span><span>Works offline</span><span>No sign-up</span><span>No ads</span></div>
     <h1>Your business. Your numbers. <span>Your growth.</span></h1>
-    <p class="lead">Record sales, track stock, expenses, utang and staff on your phone. Negosyo360 tells you every day if your business is doing well, and it works even without internet.</p>
+    <p class="lead">Negosyo360 is a free all-in-one business app for Filipino MSMEs. Sell, track stock and utang, record expenses, manage suppliers and staff, and see your real profit every day, even without internet.</p>
     <div class="ctas">
       <a class="btn btn-primary" id="dl" href="https://github.com/negosyo360ph/negosyo360ph.github.io/releases/latest/download/Negosyo360.apk" data-goatcounter-click="download-apk" data-goatcounter-title="Download Android APK">Download for Android</a>
       <a class="btn btn-ghost" href="app/" data-goatcounter-click="open-web-app" data-goatcounter-title="Use in browser">Use it in your browser</a>
     </div>
-    <p class="small">Android app · free during the pilot · your data stays on your phone</p>
+    <p class="small">Android app or any laptop browser · your data stays on your device</p>
   </div>
-  <div class="phone" aria-hidden="true"><div class="s">
-    <span style="color:var(--ink-2)">Good afternoon, Nena</span>
-    <div class="big"><span style="color:#ccfbf1">Today's sales</span><b>₱12,850</b><span style="color:#ccfbf1">▲ 12% vs yesterday</span></div>
-    <div class="row"><div>Est. profit<b>₱2,940</b></div><div>Low stock<b style="color:var(--bad)">5 items</b></div></div>
-    <div class="al">3 products need restocking</div>
-    <div class="al g">Sales are 12% higher than yesterday</div>
-  </div></div>
+  <div class="phone"><img src="img/dashboard.jpg" alt="Negosyo360 dashboard showing sales today, profit, cash on hand and customer utang" width="585" height="1266"></div>
 </div></div>
 
 <section id="features"><div class="wrap">
-  <div class="sec-head"><h2>Everything a small business runs on</h2><p>For sari-sari stores, retail shops, food businesses, online sellers, resellers and freelancers.</p></div>
+  <div class="sec-head"><h2>Everything your negosyo runs on, in one app</h2><p>Every feature is included for everyone. No paid plans.</p></div>
   <div class="grid3">
-    <div class="card"><h3>Sales &amp; POS</h3><p>Tap or scan items. Cash with change, GCash, Maya, bank or utang. Discounts, refunds, and receipts you can send or print.</p></div>
-    <div class="card"><h3>Inventory &amp; suppliers</h3><p>Barcode scanning with your phone camera, low-stock alerts, and purchase orders you send to suppliers by Messenger or SMS.</p></div>
-    <div class="card"><h3>Expenses &amp; profit</h3><p>Record bills and supplies. See sales, cost of goods and estimated profit for today, this week or this month.</p></div>
-    <div class="card"><h3>Cash drawer</h3><p>Know how much cash should be in your drawer. Count it and see right away if you are short or over.</p></div>
-    <div class="card"><h3>Customers &amp; utang</h3><p>See what each suki buys and who owes you. Record partial payments and send reminders by Messenger or SMS.</p></div>
-    <div class="card"><h3>Ask Negosyo</h3><p>Ask "What should I reorder?" or "Why is my profit lower?" and get answers from your own numbers.</p></div>
+    <div class="card"><h3>Dashboard</h3><p>Sales today vs yesterday, this month's sales, estimated profit, expenses, cash on hand, utang, best sellers and low-stock alerts.</p></div>
+    <div class="card"><h3>POS &amp; sales</h3><p>Tap, search or scan items. Cash with change, GCash, Maya, bank or utang. Discounts, receipts, sales history and cancellations with a reason.</p></div>
+    <div class="card"><h3>Inventory</h3><p>Products and services, cost and price with margin, stock-in, stock-out, count adjustments, damaged goods, low-stock levels and stock history.</p></div>
+    <div class="card"><h3>Customer utang</h3><p>Balances per customer, partial payments, due dates, overdue alerts, utang limits, and reminders through Messenger, Viber or text.</p></div>
+    <div class="card"><h3>Expenses &amp; cash drawer</h3><p>Record bills, supplies and salaries by category. Opening cash, cash added and cash taken out keep "cash on hand" correct.</p></div>
+    <div class="card"><h3>Suppliers</h3><p>Purchase orders filled from your low-stock list, sent by Messenger, received into stock. Track what you owe each supplier.</p></div>
+    <div class="card"><h3>Employees</h3><p>One-tap time-in and time-out, monthly attendance, estimated wages, and sales per cashier account.</p></div>
+    <div class="card"><h3>Reports</h3><p>Sales, profit estimate, expenses, inventory value, stock movement, customer balances and attendance. Export to PDF, Excel or CSV, or print.</p></div>
+    <div class="card"><h3>Accounts &amp; backup</h3><p>Owner, manager and cashier PINs. Cashiers can't see profit or settings. Every change is logged. Back up to a file anytime.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head"><h2>See it in action</h2><p>Real screens from the app, with sample store data.</p></div>
+  <div class="shots">
+    <figure><img src="img/pos.jpg" alt="Payment screen with cash, GCash, Maya, bank and utang" loading="lazy" width="585" height="1266"><figcaption>Sell in seconds</figcaption></figure>
+    <figure><img src="img/utang.jpg" alt="Customer utang balance and payment history" loading="lazy" width="585" height="1266"><figcaption>No more lost utang</figcaption></figure>
+    <figure><img src="img/reports.jpg" alt="Sales report with PDF, Excel and CSV export" loading="lazy" width="585" height="1266"><figcaption>Reports in one tap</figcaption></figure>
+    <figure><img src="img/dashboard.jpg" alt="Dashboard with today's numbers" loading="lazy" width="585" height="1266"><figcaption>Your numbers, daily</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="for"><div class="wrap">
+  <div class="sec-head"><h2>One app for every kind of small business</h2><p>Pick your business type at setup. It only sets your starting modules, and you can switch modules on or off anytime.</p></div>
+  <div class="types">
+    <b>Retail</b><span>Sari-sari store</span><span>Mini grocery</span><span>Clothing store</span><span>Hardware store</span>
+    <b>Food &amp; Beverage</b><span>Carinderia / eatery</span><span>Bakery</span><span>Food stall</span>
+    <b>Services</b><span>Salon / barbershop</span><span>Laundry shop</span><span>Printing shop</span><span>Water refilling station</span>
+    <b>Repair, online, wholesale &amp; more</b><span>Repair shop</span><span>Online selling</span><span>Wholesale / distribution</span><span>Agriculture</span><span>Any other business</span>
   </div>
 </div></section>
 
 <section class="alt" id="why"><div class="wrap">
-  <div class="sec-head"><h2>Made for how Filipino businesses really run</h2></div>
+  <div class="sec-head"><h2>Why MSMEs choose Negosyo360</h2></div>
   <div class="diff">
-    <div><b>Cash is not the same as sales</b><span>GCash, Maya, bank and utang are kept apart from the money in your drawer.</span></div>
-    <div><b>Stock forecasts</b><span>"Coke 1.5L sells about 14 a day. You may run out in 2 days."</span></div>
-    <div><b>Business health score</b><span>One score out of 100 from growth, profit, stock, utang and expenses.</span></div>
-    <div><b>Works offline</b><span>No signal? Keep selling. Everything is saved on the phone.</span></div>
+    <div><b>₱0 forever</b><span>No subscription, no paid tier, no per-user fees, no ads.</span></div>
+    <div><b>Works offline</b><span>Brownout or weak signal? Keep selling. Everything saves on your device.</span></div>
+    <div><b>Your data, your phone</b><span>No account and no server. Nobody else sees your sales.</span></div>
+    <div><b>Stops losses</b><span>PIN per staff, cashiers can't see profit, and every cancellation and stock change is recorded.</span></div>
   </div>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="sec-head"><h2>How to install on Android</h2></div>
+  <div class="sec-head"><h2>Start in one minute</h2></div>
   <div class="steps">
-    <div><b>Download the APK</b><p style="margin:4px 0 0;color:var(--ink-2)">Tap "Download for Android" on your phone.</p></div>
-    <div><b>Allow the install</b><p style="margin:4px 0 0;color:var(--ink-2)">Open the file. If asked, allow "Install unknown apps" for your browser.</p></div>
-    <div><b>Set up your store</b><p style="margin:4px 0 0;color:var(--ink-2)">Enter your business name, add products and record your first sale.</p></div>
+    <div><b>Get the app</b><p style="margin:4px 0 0;color:var(--ink-2)">Tap "Download for Android" and open the file (allow "Install unknown apps" if asked), or open the web app and tap Install.</p></div>
+    <div><b>Set up your business</b><p style="margin:4px 0 0;color:var(--ink-2)">Choose your business type, enter your store name and create your PIN.</p></div>
+    <div><b>Add items and sell</b><p style="margin:4px 0 0;color:var(--ink-2)">Add your products and services, or explore with sample data first. Back up weekly from Settings.</p></div>
   </div>
   <p class="small" style="margin-top:16px">Using an iPhone? Open the web app in Safari and tap Share → Add to Home Screen.</p>
   <p class="small">For your safety, only download Negosyo360 from this website. Each release lists its SHA-256 checksum on the <a href="https://github.com/negosyo360ph/negosyo360ph.github.io/releases/latest">release page</a>.</p>
 </div></section>
 
-<footer><div class="wrap"><span>Negosyo360 by Jessie Cajandab</span><span>ajcajandab@gmail.com · Facebook: JC JE Ssie</span></div>
+<footer><div class="wrap"><span>Negosyo360 by Jessie Cajandab</span><span>ajcajandab@gmail.com · <a href="https://www.facebook.com/jessiejessalou">Facebook: JC JE Ssie</a></span></div>
 <div class="wrap"><span class="small">Privacy: this website counts visits with GoatCounter (no cookies, no personal data). The Negosyo360 app itself collects nothing; your business data stays on your device.</span></div></footer>
 <!-- Free, cookie-less visit counter (GoatCounter). Landing page only; the app has no tracking. -->
 <script data-goatcounter="https://negosyo360.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
