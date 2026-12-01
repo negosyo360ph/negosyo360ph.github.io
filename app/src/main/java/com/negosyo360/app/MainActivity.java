@@ -13,6 +13,7 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.text.TextUtils;
+import android.util.Base64;
 import android.provider.MediaStore;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -151,8 +152,21 @@ public class MainActivity extends Activity {
         /** Saves a backup (JSON) or report (CSV) into the phone's Downloads folder. */
         @JavascriptInterface
         public String saveFile(String name, String text, String mime) {
+            return saveBytes(name, text.getBytes(StandardCharsets.UTF_8), mime);
+        }
+
+        /** Saves a binary file (PDF report, Excel workbook) sent from the app as base64. */
+        @JavascriptInterface
+        public String saveBase64(String name, String base64, String mime) {
             try {
-                byte[] data = text.getBytes(StandardCharsets.UTF_8);
+                return saveBytes(name, Base64.decode(base64, Base64.DEFAULT), mime);
+            } catch (Exception e) {
+                return "Could not save: " + e.getMessage();
+            }
+        }
+
+        private String saveBytes(String name, byte[] data, String mime) {
+            try {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues cv = new ContentValues();
                     cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
@@ -182,7 +196,26 @@ public class MainActivity extends Activity {
                 startActivity(Intent.createChooser(i, "Send with"));
             });
         }
-        /** Prints a receipt or order through Android printing (Wi-Fi/Bluetooth printers or Save as PDF). */
+
+        /** Prints a report (HTML tables) on A4 through Android printing or Save as PDF. */
+        @JavascriptInterface
+        public void printHtml(String title, String html) {
+            runOnUiThread(() -> {
+                printView = new WebView(MainActivity.this);
+                printView.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public void onPageFinished(WebView v, String url) {
+                        PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+                        String job = "Negosyo360 " + title;
+                        PrintDocumentAdapter ad = v.createPrintDocumentAdapter(job);
+                        pm.print(job, ad, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build());
+                    }
+                });
+                printView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
+            });
+        }
+
+        /** Prints a receipt or order as plain text (Wi-Fi/Bluetooth printers or Save as PDF). */
         @JavascriptInterface
         public void printText(String title, String text) {
             runOnUiThread(() -> {

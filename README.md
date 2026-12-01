@@ -12,11 +12,11 @@ device; the owner keeps their own backup files.
 
 | Path | What it is |
 |---|---|
-| `web/` | Source of the app: React + TypeScript + Vite, Tailwind CSS, Lucide icons, Recharts, Dexie.js (IndexedDB) |
+| `web/` | Source of the app: React + TypeScript + Vite, Tailwind CSS, Lucide icons, Recharts, Dexie.js (IndexedDB), jsPDF + jspdf-autotable (PDF), write-excel-file (Excel) — all MIT-licensed |
 | `docs/app/` | The built app served by GitHub Pages at `/app/`, installable as a PWA and packaged into the APK |
 | `docs/classic/` | The previous pilot app (Phase 1–2), kept so existing pilot data can still be opened and backed up |
 | `docs/index.html` | Landing page with the APK download |
-| `app/` | Android WebView shell that packages `docs/app` as an APK (save-to-Downloads bridge, back button, camera) |
+| `app/` | Android WebView shell that packages `docs/app` as an APK (save text/PDF/Excel to Downloads, A4 report printing, receipt printing, share sheet, back button, camera) |
 | `.github/workflows/build-apk.yml` | Builds `Negosyo360.apk` on every push to `main` and publishes it as a GitHub Release |
 
 ## Update the live app
@@ -45,10 +45,13 @@ products (with stock) or services (no stock). Owners can switch modules on/off a
 - Expenses: categories, paid from cash/GCash/Maya/bank, edit/delete with audit, monthly breakdown; cash drawer (opening cash, cash in, cash out)
 - Suppliers: directory, purchase orders (fill from low-stock list, send via share sheet), receive into stock with short deliveries and new costs, pay on delivery or later, balance owed per supplier
 - Employees: profiles, time-in/time-out board, time corrections with audit, monthly report (days, hours, average time-in, estimated wages, sales by linked cashier account), attendance CSV
+- Reports: sales (by day, payment, item, category, cashier, cancellations), profit estimate (P&L), expenses, inventory valuation, stock movement, customer balances, employee attendance; periods today/yesterday/7 days/this month/last month/custom; export PDF, Excel, CSV, print; all reports in one Excel workbook
 - Inventory: products, categories, price and cost with margin, stock-in, stock-out, count adjustment, damaged goods, low-stock thresholds, per-product stock history, hide discontinued items
 
-## Next modules
-Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
+## Status
+All planned ₱0 modules are built: Dashboard, POS, Inventory, Expenses, Customer utang, Suppliers, Employees, Reports, Settings & backup.
+
+Note: SheetJS Community Edition is only distributed from its own CDN (the npm copy is outdated), so Excel export uses write-excel-file, which is also free and open source.
 
 ## Install the APK
 Open the latest release on an Android phone, download `Negosyo360.apk`, and allow "Install unknown apps" when asked.

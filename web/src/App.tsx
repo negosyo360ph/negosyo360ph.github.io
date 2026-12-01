@@ -9,12 +9,12 @@ import Utang from './pages/Utang'
 import Expenses from './pages/Expenses'
 import Suppliers from './pages/Suppliers'
 import Employees from './pages/Employees'
+import Reports from './pages/Reports'
 import Onboarding from './pages/Onboarding'
 import Lock from './pages/Lock'
 import Shell from './components/Shell'
 import Dashboard from './pages/Dashboard'
 import Settings from './pages/Settings'
-import ComingSoon from './pages/ComingSoon'
 import Pos from './pages/Pos'
 import Inventory from './pages/Inventory'
 
@@ -82,7 +82,7 @@ export default function App() {
             <Route path="utang" element={<Mod k="utang"><Utang /></Mod>} />
             <Route path="suppliers" element={<Mod k="suppliers"><Suppliers /></Mod>} />
             <Route path="employees" element={<Mod k="employees"><Employees /></Mod>} />
-            <Route path="reports" element={<Mod k="reports"><ComingSoon module="reports" /></Mod>} />
+            <Route path="reports" element={<Mod k="reports"><Reports /></Mod>} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
