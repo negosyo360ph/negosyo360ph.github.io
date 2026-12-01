@@ -1,0 +1,27 @@
+name: Publish to negosyo360.web.app
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'firebase.json', '.firebaserc', '.github/workflows/firebase-hosting.yml']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: Waiting for the Firebase key
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::Add the FIREBASE_SERVICE_ACCOUNT secret to publish to negosyo360.web.app."
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.HAS_KEY == 'true'
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: negosyo360-b1514
+          target: main
+          channelId: live

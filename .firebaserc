@@ -1,0 +1,4 @@
+{
+  "projects": { "default": "negosyo360-b1514" },
+  "targets": { "negosyo360-b1514": { "hosting": { "main": ["negosyo360"] } } }
+}
