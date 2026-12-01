@@ -2,14 +2,16 @@ import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Database, FileUp, Lock, ShieldCheck, Sparkles, Store, WifiOff } from 'lucide-react'
 import { db, setSetting, type User } from '../db'
 import { createUser, isValidPin } from '../lib/auth'
-import { BUSINESS_TYPES, type Business } from '../lib/session'
+import type { Business } from '../lib/session'
+import { defaultModules, getType } from '../lib/businessTypes'
+import { TypePicker } from '../components/TypePicker'
 import { loadSampleData } from '../lib/seed'
 import { parseBackup, restoreBackup, summarize, type BackupFile } from '../lib/backup'
 import { Logo, Modal } from '../components/ui'
 
 export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
   const [step, setStep] = useState(0)
-  const [biz, setBiz] = useState({ name: '', type: BUSINESS_TYPES[0], address: '', phone: '' })
+  const [biz, setBiz] = useState({ name: '', typeId: '', custom: '', address: '', phone: '' })
   const [owner, setOwner] = useState('')
   const [pin, setPin] = useState('')
   const [pin2, setPin2] = useState('')
@@ -20,8 +22,10 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
 
   const next = () => {
     setError('')
-    if (step === 1 && biz.name.trim().length < 2) return setError('Enter your business name.')
-    if (step === 2) {
+    if (step === 1 && !biz.typeId) return setError('Choose your business type.')
+    if (step === 1 && biz.typeId === 'other' && biz.custom.trim().length < 2) return setError('Tell us what kind of business it is.')
+    if (step === 2 && biz.name.trim().length < 2) return setError('Enter your business name.')
+    if (step === 3) {
       if (owner.trim().length < 2) return setError('Enter your name.')
       if (!isValidPin(pin)) return setError('Your PIN must be 4 to 6 numbers.')
       if (pin !== pin2) return setError('The two PINs do not match.')
@@ -31,8 +35,10 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
 
   const finish = async (withSample: boolean) => {
     setBusy(true)
-    const business: Business = { name: biz.name.trim(), ownerName: owner.trim(), type: biz.type, address: biz.address.trim(), phone: biz.phone.trim(), createdAt: new Date().toISOString() }
+    const type = biz.typeId === 'other' ? biz.custom.trim() : getType(biz.typeId).label
+    const business: Business = { name: biz.name.trim(), ownerName: owner.trim(), type, typeId: biz.typeId, address: biz.address.trim(), phone: biz.phone.trim(), createdAt: new Date().toISOString() }
     await setSetting('business', business)
+    await setSetting('modules', defaultModules(biz.typeId))
     const id = await createUser(owner, 'owner', pin)
     if (withSample) await loadSampleData()
     onDone((await db.users.get(id))!)
@@ -67,7 +73,7 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
 
         {step > 0 && (
           <div className="mb-4 flex gap-1.5" aria-hidden>
-            {[1, 2, 3].map((s) => <span key={s} className={`h-1.5 flex-1 rounded-full ${s <= step ? 'bg-brand-600' : 'bg-slate-200'}`} />)}
+            {[1, 2, 3, 4].map((s) => <span key={s} className={`h-1.5 flex-1 rounded-full ${s <= step ? 'bg-brand-600' : 'bg-slate-200'}`} />)}
           </div>
         )}
 
@@ -89,18 +95,26 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
 
           {step === 1 && (
             <>
-              <h2 className="flex items-center gap-2 text-xl font-bold"><Store size={22} className="text-brand-700" /> Your business</h2>
+              <h2 className="text-xl font-bold">Set up your business</h2>
+              <p className="mt-1 text-sm text-slate-500">Choose your business type to personalize your Negosyo360 experience.</p>
+              <p className="mb-4 mt-1 text-xs text-slate-400">Every business gets the same full app. This only sets your starting modules, and you can change it anytime in Settings.</p>
+              <TypePicker value={biz.typeId} onChange={(typeId) => setBiz({ ...biz, typeId })} custom={biz.custom} onCustom={(custom) => setBiz({ ...biz, custom })} />
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <h2 className="flex items-center gap-2 text-xl font-bold"><Store size={22} className="text-brand-700" /> Business details</h2>
               <div className="mt-4 space-y-4">
                 <div><label className="label" htmlFor="bn">Business name</label><input id="bn" className="input" placeholder="e.g. Liwanag Sari-Sari Store" value={biz.name} onChange={(e) => setBiz({ ...biz, name: e.target.value })} autoFocus /></div>
-                <div><label className="label" htmlFor="bt">Type of business</label>
-                  <select id="bt" className="input" value={biz.type} onChange={(e) => setBiz({ ...biz, type: e.target.value })}>{BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}</select></div>
+                
                 <div><label className="label" htmlFor="ba">Address <span className="font-normal text-slate-400">(optional, shown on receipts)</span></label><input id="ba" className="input" placeholder="Barangay, City" value={biz.address} onChange={(e) => setBiz({ ...biz, address: e.target.value })} /></div>
                 <div><label className="label" htmlFor="bp">Contact number <span className="font-normal text-slate-400">(optional)</span></label><input id="bp" className="input" inputMode="tel" placeholder="09XX XXX XXXX" value={biz.phone} onChange={(e) => setBiz({ ...biz, phone: e.target.value })} /></div>
               </div>
             </>
           )}
 
-          {step === 2 && (
+          {step === 3 && (
             <>
               <h2 className="flex items-center gap-2 text-xl font-bold"><Lock size={22} className="text-brand-700" /> Owner account</h2>
               <p className="mt-1 text-sm text-slate-500">You'll use this PIN to open the app. You can add cashier accounts later.</p>
@@ -113,7 +127,7 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
             </>
           )}
 
-          {step === 3 && (
+          {step === 4 && (
             <>
               <h2 className="text-xl font-bold">How do you want to start?</h2>
               <div className="mt-4 grid gap-3">
@@ -123,7 +137,7 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
                 </button>
                 <button disabled={busy} onClick={() => finish(true)} className="rounded-2xl border border-slate-200 p-4 text-left transition hover:bg-slate-50">
                   <p className="flex items-center gap-2 font-semibold text-slate-800"><Sparkles size={16} className="text-amber-500" /> Explore with sample data</p>
-                  <p className="text-sm text-slate-600">30 days of sari-sari store sales, so you can see how everything works. You can clear it later in Settings.</p>
+                  <p className="text-sm text-slate-600">30 days of sample sari-sari store sales, so you can see how everything works. You can clear it later in Settings.</p>
                 </button>
               </div>
               {busy && <p className="mt-3 text-center text-sm text-slate-500">Setting up your store…</p>}
@@ -132,10 +146,10 @@ export default function Onboarding({ onDone }: { onDone: (u: User) => void }) {
 
           {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
 
-          {step > 0 && step < 3 && (
-            <div className="mt-6 flex gap-2">
+          {step > 0 && step < 4 && (
+            <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex gap-2 rounded-b-2xl border-t border-slate-100 bg-white/95 p-5 pt-3 backdrop-blur">
               <button className="btn-ghost" onClick={() => { setError(''); setStep(step - 1) }}><ArrowLeft size={18} /> Back</button>
-              <button className="btn-primary flex-1" onClick={next}>Continue <ArrowRight size={18} /></button>
+              <button className="btn-primary flex-1" onClick={next}>{step === 1 ? 'Use this business type' : 'Continue'} <ArrowRight size={18} /></button>
             </div>
           )}
         </div>

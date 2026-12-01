@@ -47,6 +47,7 @@ export async function completeSale(input: CheckoutInput): Promise<number> {
     const id = (await db.sales.add(sale)) as number
     for (const it of sale.items) {
       const p = await db.products.get(it.productId)
+      if (p?.trackStock === false) continue // services have no stock
       if (p) await db.products.update(it.productId, { stock: round2(p.stock - it.qty) })
       await db.stockMoves.add({ productId: it.productId, type: 'sale', qty: -it.qty, date, refId: id, userId: input.userId })
     }
@@ -64,6 +65,7 @@ export async function cancelSale(id: number, reason: string, userId?: number) {
     await db.sales.update(id, { status: 'cancelled', cancelReason: reason.trim(), cancelledAt: date })
     for (const it of s.items) {
       const p = await db.products.get(it.productId)
+      if (p?.trackStock === false) continue
       if (p) await db.products.update(it.productId, { stock: round2(p.stock + it.qty) })
       await db.stockMoves.add({ productId: it.productId, type: 'cancel', qty: it.qty, date, refId: id, userId, note: reason.trim() })
     }

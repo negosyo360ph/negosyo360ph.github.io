@@ -28,6 +28,11 @@ rm -rf ../docs/app && cp -r dist ../docs/app
 ```
 Commit and push to `main`: GitHub Pages updates `/app/` and the workflow builds a new APK.
 
+## One system for every business
+Setup asks for the business type (Retail, Food & Beverage, Services, Repair & Maintenance, Online, Wholesale,
+Agriculture, Other — 16 types). The type only sets defaults: which modules are on, and whether new items are
+products (with stock) or services (no stock). Owners can switch modules on/off and change the type in Settings.
+
 ## Built so far (new ₱0 version)
 - Foundation: first-time setup, owner/manager/cashier accounts with hashed PINs, auto-lock, audit log
 - Local database for every module (sales, inventory, expenses, utang, suppliers, employees, attendance)
@@ -35,10 +40,13 @@ Commit and push to `main`: GitHub Pages updates `/app/` and the workflow builds 
 - Offline engine (own service worker), installable PWA, update banner
 - Backup/restore to a local file, sample store data
 - POS / Sales: product grid with categories, search, barcode (typed or camera via the built-in BarcodeDetector), cart with quantities and ₱/% discount, Cash with change, GCash / Maya / bank with reference no., Utang with customer and due date, printable receipt, sales history by day, cancellation with reason that restores stock
+- Products and services: services (haircut, wash & fold, repair labor) sell through POS without stock
+- Customer utang: balances, payments applied oldest-first, overdue tracking, manual utang (e.g. old notebook balance), customer ledger, utang limit warning in POS, reminder message via the share sheet (no SMS fees)
+- Expenses: categories, paid from cash/GCash/Maya/bank, edit/delete with audit, monthly breakdown; cash drawer (opening cash, cash in, cash out)
 - Inventory: products, categories, price and cost with margin, stock-in, stock-out, count adjustment, damaged goods, low-stock thresholds, per-product stock history, hide discontinued items
 
 ## Next modules
-Expenses → Customer utang → Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
+Suppliers → Employees → Reports (CSV, Excel via SheetJS CE, PDF via jsPDF)
 
 ## Install the APK
 Open the latest release on an Android phone, download `Negosyo360.apk`, and allow "Install unknown apps" when asked.

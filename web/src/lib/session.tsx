@@ -1,10 +1,12 @@
 import { createContext, useContext } from 'react'
 import type { User } from '../db'
+import type { Modules } from './businessTypes'
 
 export interface Business {
   name: string
   ownerName: string
-  type: string
+  type: string // display label, e.g. "Sari-sari Store" or the owner's own words for "Other"
+  typeId?: string // id from BUSINESS_TYPES
   address?: string
   phone?: string
   createdAt: string
@@ -13,6 +15,7 @@ export interface Business {
 export interface SessionValue {
   user: User
   business: Business
+  modules: Modules
   lock: () => void
 }
 
@@ -24,15 +27,3 @@ export function useSession() {
   return v
 }
 
-export const BUSINESS_TYPES = [
-  'Sari-sari store',
-  'Mini grocery',
-  'Carinderia / food stall',
-  'Online seller',
-  'Hardware / construction supply',
-  'Pharmacy / drugstore',
-  'Salon / barbershop',
-  'Retail shop',
-  'Services / freelancer',
-  'Other',
-]

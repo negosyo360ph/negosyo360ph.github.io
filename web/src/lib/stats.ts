@@ -1,5 +1,6 @@
 import { db, type Sale } from '../db'
 import { addDays, dayKey, round2, startOfDay, startOfMonth } from './format'
+import { allAccounts } from './utang'
 
 /** Local business rules — every number is computed on this device from IndexedDB. */
 
@@ -36,10 +37,9 @@ export async function computeDashboard(): Promise<DashboardStats> {
   const trendStart = addDays(today, -13)
   const since = (month < trendStart ? month : trendStart).toISOString()
 
-  const [recentSales, allUtangSales, utangPayments, expenses, products, cashLogs, cashSales, supplierPays, allExpenses] =
+  const [recentSales, utangPayments, expenses, products, cashLogs, cashSales, supplierPays, allExpenses] =
     await Promise.all([
       db.sales.where('date').aboveOrEqual(since).and((s) => s.status === 'completed').toArray(),
-      db.sales.where('paymentMethod').equals('utang').and((s) => s.status === 'completed').toArray(),
       db.utangPayments.toArray(),
       db.expenses.where('date').aboveOrEqual(month.toISOString()).toArray(),
       db.products.filter((p) => p.active).toArray(),
@@ -68,19 +68,9 @@ export async function computeDashboard(): Promise<DashboardStats> {
   const cashIn = cashSales.reduce((a, s) => a + s.total, 0) + utangPayments.filter((p) => p.method === 'cash').reduce((a, p) => a + p.amount, 0)
   const cashOut = allExpenses.reduce((a, e) => a + e.amount, 0) + supplierPays.reduce((a, p) => a + p.amount, 0)
 
-  // Utang per customer
-  const owed = new Map<number, number>()
-  const nowISO = now.toISOString()
-  const overdueCustomers = new Set<number>()
-  for (const s of allUtangSales) {
-    if (s.customerId == null) continue
-    owed.set(s.customerId, (owed.get(s.customerId) ?? 0) + s.total)
-  }
-  for (const p of utangPayments) owed.set(p.customerId, (owed.get(p.customerId) ?? 0) - p.amount)
-  for (const s of allUtangSales) {
-    if (s.customerId != null && s.dueDate && s.dueDate < nowISO && (owed.get(s.customerId) ?? 0) > 0.009) overdueCustomers.add(s.customerId)
-  }
-  const balances = [...owed.values()].filter((v) => v > 0.009)
+  // Utang per customer (payments applied to the oldest charges first)
+  const accounts = await allAccounts()
+  const withBalance = accounts.filter((a) => a.balance > 0.009)
 
   // Best sellers this month
   const tally = new Map<number, { name: string; qty: number; revenue: number }>()
@@ -131,16 +121,16 @@ export async function computeDashboard(): Promise<DashboardStats> {
     monthNetProfit: round2(monthGrossProfit - monthExpenses),
     cashOnHand: round2(logs + cashIn - cashOut),
     digitalToday: sum(todaySalesList.filter((s) => ['gcash', 'maya', 'bank'].includes(s.paymentMethod))),
-    utangOutstanding: round2(balances.reduce((a, v) => a + v, 0)),
-    utangCustomers: balances.length,
-    utangOverdue: overdueCustomers.size,
+    utangOutstanding: round2(withBalance.reduce((a, v) => a + v.balance, 0)),
+    utangCustomers: withBalance.length,
+    utangOverdue: withBalance.filter((a) => a.overdue > 0.009).length,
     bestSellers: [...tally.values()].sort((a, b) => b.qty - a.qty).slice(0, 5),
     lowStock: products
-      .filter((p) => p.stock <= p.lowStock)
+      .filter((p) => p.trackStock !== false && p.stock <= p.lowStock)
       .sort((a, b) => a.stock - b.stock)
       .map((p) => ({ id: p.id!, name: p.name, stock: p.stock, lowStock: p.lowStock, unit: p.unit })),
     trend,
     paymentMix: [...mix.entries()].map(([method, amount]) => ({ method, amount: round2(amount) })).sort((a, b) => b.amount - a.amount),
-    inventoryValue: round2(products.reduce((a, p) => a + Math.max(0, p.stock) * p.cost, 0)),
+    inventoryValue: round2(products.filter((p) => p.trackStock !== false).reduce((a, p) => a + Math.max(0, p.stock) * p.cost, 0)),
   }
 }

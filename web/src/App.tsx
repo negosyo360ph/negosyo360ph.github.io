@@ -3,7 +3,10 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type User } from './db'
 import { clearSession, readSession, saveSession } from './lib/auth'
-import { SessionContext, type Business } from './lib/session'
+import { SessionContext, useSession, type Business } from './lib/session'
+import { defaultModules, guessTypeId, type ModuleKey, type Modules } from './lib/businessTypes'
+import Utang from './pages/Utang'
+import Expenses from './pages/Expenses'
 import Onboarding from './pages/Onboarding'
 import Lock from './pages/Lock'
 import Shell from './components/Shell'
@@ -13,11 +16,17 @@ import ComingSoon from './pages/ComingSoon'
 import Pos from './pages/Pos'
 import Inventory from './pages/Inventory'
 
+/** Opens a module only if it's switched on for this business. */
+function Mod({ k, children }: { k: ModuleKey; children: React.ReactElement }) {
+  return useSession().modules[k] ? children : <Navigate to="/" replace />
+}
+
 const IDLE_LOCK_MS = 15 * 60 * 1000
 
 export default function App() {
   const business = useLiveQuery(async () => ((await db.settings.get('business'))?.value as Business | undefined) ?? null)
   const userCount = useLiveQuery(() => db.users.count())
+  const savedModules = useLiveQuery(async () => ((await db.settings.get('modules'))?.value as Modules | undefined) ?? null)
   const [user, setUser] = useState<User | null | undefined>(undefined)
 
   useEffect(() => {
@@ -47,7 +56,7 @@ export default function App() {
     }
   }, [user, lock])
 
-  if (business === undefined || userCount === undefined || user === undefined) {
+  if (business === undefined || userCount === undefined || user === undefined || savedModules === undefined) {
     return <div className="grid h-full place-items-center text-slate-400">Loading…</div>
   }
 
@@ -60,18 +69,18 @@ export default function App() {
   }
 
   return (
-    <SessionContext.Provider value={{ user, business, lock }}>
+    <SessionContext.Provider value={{ user, business: { ...business, typeId: business.typeId ?? guessTypeId(business.type) }, modules: savedModules ?? defaultModules(business.typeId ?? guessTypeId(business.type)), lock }}>
       <HashRouter>
         <Routes>
           <Route element={<Shell />}>
             <Route index element={<Dashboard />} />
-            <Route path="pos" element={<Pos />} />
-            <Route path="inventory" element={<Inventory />} />
-            <Route path="expenses" element={<ComingSoon module="expenses" />} />
-            <Route path="utang" element={<ComingSoon module="utang" />} />
-            <Route path="suppliers" element={<ComingSoon module="suppliers" />} />
-            <Route path="employees" element={<ComingSoon module="employees" />} />
-            <Route path="reports" element={<ComingSoon module="reports" />} />
+            <Route path="pos" element={<Mod k="pos"><Pos /></Mod>} />
+            <Route path="inventory" element={<Mod k="inventory"><Inventory /></Mod>} />
+            <Route path="expenses" element={<Mod k="expenses"><Expenses /></Mod>} />
+            <Route path="utang" element={<Mod k="utang"><Utang /></Mod>} />
+            <Route path="suppliers" element={<Mod k="suppliers"><ComingSoon module="suppliers" /></Mod>} />
+            <Route path="employees" element={<Mod k="employees"><ComingSoon module="employees" /></Mod>} />
+            <Route path="reports" element={<Mod k="reports"><ComingSoon module="reports" /></Mod>} />
             <Route path="settings" element={<Settings />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

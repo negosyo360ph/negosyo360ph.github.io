@@ -32,6 +32,7 @@ export interface Product {
   cost: number
   stock: number
   lowStock: number
+  trackStock?: boolean // false for services (haircut, wash & fold, repair labor): no stock to count
   active: boolean
   createdAt: string
 }
@@ -90,6 +91,18 @@ export interface UtangPayment {
   method: Exclude<PaymentMethod, 'utang'>
   date: string
   note?: string
+  userId?: number
+}
+
+/** Utang that didn't come from a POS sale, e.g. an old balance from the notebook. Not counted as sales. */
+export interface UtangCharge {
+  id?: number
+  customerId: number
+  amount: number
+  date: string
+  dueDate?: string
+  note?: string
+  userId?: number
 }
 
 export interface Expense {
@@ -99,6 +112,7 @@ export interface Expense {
   amount: number
   paidFrom: 'cash' | 'gcash' | 'maya' | 'bank'
   note?: string
+  userId?: number
 }
 
 export interface CashLog {
@@ -107,6 +121,7 @@ export interface CashLog {
   type: 'opening' | 'cash-in' | 'cash-out'
   amount: number
   note?: string
+  userId?: number
 }
 
 export interface Supplier {
@@ -179,6 +194,7 @@ export class Negosyo360DB extends Dexie {
   customers!: EntityTable<Customer, 'id'>
   sales!: EntityTable<Sale, 'id'>
   utangPayments!: EntityTable<UtangPayment, 'id'>
+  utangCharges!: EntityTable<UtangCharge, 'id'>
   expenses!: EntityTable<Expense, 'id'>
   cashLogs!: EntityTable<CashLog, 'id'>
   suppliers!: EntityTable<Supplier, 'id'>
@@ -208,6 +224,7 @@ export class Negosyo360DB extends Dexie {
       attendance: '++id, employeeId, date, [employeeId+date]',
       audit: '++id, date, action, entity',
     })
+    this.version(2).stores({ utangCharges: '++id, customerId, date' })
   }
 }
 

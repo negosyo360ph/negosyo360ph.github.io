@@ -7,21 +7,25 @@ import { useSession } from '../lib/session'
 import { usePwa } from '../lib/pwa'
 import { Logo } from './ui'
 
-export const NAV = [
+import type { ModuleKey } from '../lib/businessTypes'
+
+export const NAV: { to: string; label: string; short?: string; icon: typeof Lock; module?: ModuleKey }[] = [
   { to: '/', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
-  { to: '/pos', label: 'POS / Sales', short: 'Sell', icon: ShoppingCart },
-  { to: '/inventory', label: 'Inventory', short: 'Stock', icon: Boxes },
-  { to: '/expenses', label: 'Expenses', icon: Receipt },
-  { to: '/utang', label: 'Customer Utang', short: 'Utang', icon: HandCoins },
-  { to: '/suppliers', label: 'Suppliers', icon: Truck },
-  { to: '/employees', label: 'Employees', icon: Users },
-  { to: '/reports', label: 'Reports', icon: BarChart3 },
+  { to: '/pos', label: 'POS / Sales', short: 'Sell', icon: ShoppingCart, module: 'pos' },
+  { to: '/inventory', label: 'Inventory', short: 'Stock', icon: Boxes, module: 'inventory' },
+  { to: '/expenses', label: 'Expenses', short: 'Expenses', icon: Receipt, module: 'expenses' },
+  { to: '/utang', label: 'Customer Utang', short: 'Utang', icon: HandCoins, module: 'utang' },
+  { to: '/suppliers', label: 'Suppliers', icon: Truck, module: 'suppliers' },
+  { to: '/employees', label: 'Employees', icon: Users, module: 'employees' },
+  { to: '/reports', label: 'Reports', icon: BarChart3, module: 'reports' },
   { to: '/settings', label: 'Settings & Backup', icon: Settings },
 ]
-const BOTTOM = ['/', '/pos', '/inventory', '/utang']
+const BOTTOM_PREF = ['/', '/pos', '/inventory', '/utang', '/expenses', '/reports']
 
 export default function Shell() {
-  const { business, user, lock } = useSession()
+  const { business, user, lock, modules } = useSession()
+  const nav = NAV.filter((n) => !n.module || modules[n.module])
+  const bottom = BOTTOM_PREF.filter((p) => nav.some((n) => n.to === p)).slice(0, 4)
   const pwa = usePwa()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
@@ -55,7 +59,7 @@ export default function Shell() {
           <p className="text-xs text-slate-500">{user.name} · <span className="capitalize">{user.role}</span></p>
         </div>
       </div>
-      <nav className="flex flex-col gap-1">{NAV.map((n) => link(n.to, n.label, n.icon))}</nav>
+      <nav className="flex flex-col gap-1">{nav.map((n) => link(n.to, n.label, n.icon))}</nav>
       <button onClick={lock} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"><Lock size={19} /> Lock app</button>
       <p className="px-3 text-[11px] text-slate-400">Negosyo360 · Free & offline</p>
     </div>
@@ -95,8 +99,8 @@ export default function Shell() {
         <Outlet />
       </main>
 
-      <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white lg:hidden">
-        {NAV.filter((n) => BOTTOM.includes(n.to)).map(({ to, short, icon: Icon }) => (
+      <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 grid border-t border-slate-200 bg-white lg:hidden" style={{ gridTemplateColumns: `repeat(${bottom.length + 1}, minmax(0, 1fr))` }}>
+        {bottom.map((to) => nav.find((n) => n.to === to)!).map(({ to, short, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${isActive ? 'text-brand-700' : 'text-slate-500'}`}>
             <Icon size={22} /> {short}
           </NavLink>

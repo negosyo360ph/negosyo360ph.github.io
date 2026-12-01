@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
-  CheckCircle2, Download, FileUp, HardDrive, KeyRound, Monitor, Smartphone, Sparkles, Store, Trash2, UserPlus, Users, WifiOff,
+  CheckCircle2, Download, LayoutGrid, FileUp, HardDrive, KeyRound, Monitor, Smartphone, Sparkles, Store, Trash2, UserPlus, Users, WifiOff,
 } from 'lucide-react'
 import { db, getSetting, logAudit, setSetting, type Role } from '../db'
-import { BUSINESS_TYPES, useSession, type Business } from '../lib/session'
+import { useSession, type Business } from '../lib/session'
+import { defaultModules, getType, MODULE_INFO, type ModuleKey } from '../lib/businessTypes'
+import { TypePicker } from '../components/TypePicker'
 import { can, changePin, createUser, isValidPin } from '../lib/auth'
 import { exportBackup, parseBackup, restoreBackup, summarize, wipeAllData, type BackupFile } from '../lib/backup'
 import { loadSampleData } from '../lib/seed'
@@ -22,6 +24,7 @@ export default function Settings() {
         <BackupCard />
         <InstallCard />
         {isOwner && <BusinessCard />}
+        {isOwner && <ModulesCard />}
         <UsersCard />
         <StorageCard />
         {isOwner && <DangerCard />}
@@ -112,6 +115,8 @@ function BusinessCard() {
   const current = useLiveQuery(() => getSetting<Business | null>('business', null))
   const [form, setForm] = useState<Business | null>(null)
   const [saved, setSaved] = useState(false)
+  const [picking, setPicking] = useState(false)
+  const [pick, setPick] = useState({ id: '', custom: '' })
   useEffect(() => { if (current && !form) setForm(current) }, [current, form])
   if (!form) return null
   const save = async () => {
@@ -124,11 +129,56 @@ function BusinessCard() {
       <SectionTitle title="Business details" icon={<Store size={18} className="text-brand-700" />} />
       <div className="space-y-3">
         <div><label className="label" htmlFor="s-bn">Business name</label><input id="s-bn" className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-        <div><label className="label" htmlFor="s-bt">Type</label><select id="s-bt" className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}</select></div>
+        <div><span className="label">Business type</span>
+          <button type="button" className="input flex items-center gap-2 text-left" onClick={() => setPicking(true)}>
+            {(() => { const Icon = getType(form.typeId).icon; return <Icon size={18} className="text-brand-700" /> })()}
+            <span className="flex-1">{form.type}</span><span className="text-sm font-semibold text-brand-700">Change</span>
+          </button></div>
         <div><label className="label" htmlFor="s-ba">Address</label><input id="s-ba" className="input" value={form.address ?? ''} onChange={(e) => setForm({ ...form, address: e.target.value })} /></div>
         <div><label className="label" htmlFor="s-bp">Contact number</label><input id="s-bp" className="input" value={form.phone ?? ''} onChange={(e) => setForm({ ...form, phone: e.target.value })} /></div>
         <button className="btn-primary" onClick={save}>{saved ? <><CheckCircle2 size={18} /> Saved</> : 'Save changes'}</button>
       </div>
+      <Modal open={picking} onClose={() => setPicking(false)} title="Business type">
+        <TypePicker value={pick.id || form.typeId || 'other'} onChange={(id) => setPick({ ...pick, id })} custom={pick.custom || (form.typeId === 'other' ? form.type : '')} onCustom={(custom) => setPick({ ...pick, custom })} />
+        <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-slate-100 bg-white p-5 pt-3">
+          <button className="btn-primary w-full" onClick={async () => {
+            const id = pick.id || form.typeId || 'other'
+            const label = id === 'other' ? (pick.custom || form.type).trim() || 'Other' : getType(id).label
+            const next = { ...form, typeId: id, type: label }
+            setForm(next); await setSetting('business', next)
+            await logAudit({ action: 'update', entity: 'business-type', detail: label })
+            setPicking(false); setPick({ id: '', custom: '' })
+          }}>Use this business type</button>
+          <p className="mt-2 text-center text-xs text-slate-500">Your data stays the same. Turn modules on or off below.</p>
+        </div>
+      </Modal>
+    </Card>
+  )
+}
+
+function ModulesCard() {
+  const { modules, business } = useSession()
+  const toggle = async (k: ModuleKey) => {
+    await setSetting('modules', { ...modules, [k]: !modules[k] })
+    await logAudit({ action: modules[k] ? 'disable' : 'enable', entity: 'module', detail: k })
+  }
+  const reset = () => setSetting('modules', defaultModules(business.typeId))
+  return (
+    <Card className="p-5">
+      <SectionTitle title="Modules" icon={<LayoutGrid size={18} className="text-brand-700" />}
+        action={<button className="text-sm font-semibold text-brand-700" onClick={reset}>Use defaults for {getType(business.typeId).label}</button>} />
+      <p className="mb-2 text-sm text-slate-600">Show only what your business uses. Turning a module off hides it — the data is kept.</p>
+      <ul className="divide-y divide-slate-100">
+        {(Object.keys(MODULE_INFO) as ModuleKey[]).map((k) => (
+          <li key={k} className="flex items-center gap-3 py-2.5">
+            <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{MODULE_INFO[k].label}</span><span className="text-xs text-slate-500">{MODULE_INFO[k].text}</span></span>
+            <button role="switch" aria-checked={modules[k]} aria-label={MODULE_INFO[k].label} onClick={() => toggle(k)}
+              className={`relative h-7 w-12 shrink-0 rounded-full transition ${modules[k] ? 'bg-brand-600' : 'bg-slate-300'}`}>
+              <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${modules[k] ? 'left-[22px]' : 'left-0.5'}`} />
+            </button>
+          </li>
+        ))}
+      </ul>
     </Card>
   )
 }

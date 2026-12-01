@@ -7,6 +7,7 @@ import { useSession } from '../lib/session'
 import { cancelSale, cartTotals, completeSale, METHOD_LABEL, printReceipt, receiptNo, receiptText } from '../lib/sales'
 import { addDays, dateTime, dayKey, money, round2 } from '../lib/format'
 import { Badge, Card, Empty, Modal } from '../components/ui'
+import { customerBalance } from '../lib/utang'
 import { ScanButton } from '../components/Scanner'
 
 const METHODS: PaymentMethod[] = ['cash', 'gcash', 'maya', 'bank', 'utang']
@@ -107,7 +108,7 @@ function Register() {
                 {inCart && <span className="absolute right-2 top-2 grid h-6 min-w-6 place-items-center rounded-full bg-brand-700 px-1.5 text-xs font-bold text-white">{inCart}</span>}
                 <span className="line-clamp-2 pr-6 text-sm font-medium text-slate-900">{p.name}</span>
                 <span className="mt-auto pt-2 text-base font-bold text-brand-800">{money(p.price)}</span>
-                <span className={`text-xs ${p.stock <= 0 ? 'font-semibold text-red-600' : p.stock <= p.lowStock ? 'text-amber-700' : 'text-slate-500'}`}>{p.stock <= 0 ? 'Out of stock' : `${p.stock} ${p.unit} left`}</span>
+                {p.trackStock === false ? <span className="text-xs text-sky-700">Service</span> : <span className={`text-xs ${p.stock <= 0 ? 'font-semibold text-red-600' : p.stock <= p.lowStock ? 'text-amber-700' : 'text-slate-500'}`}>{p.stock <= 0 ? 'Out of stock' : `${p.stock} ${p.unit} left`}</span>}
               </button>
             )
           })}
@@ -157,7 +158,7 @@ function CartPanel({ cart, stockOf, totals, disc, setDisc, setQty, onClear, onCh
           <ul className="max-h-[45vh] divide-y divide-slate-100 overflow-y-auto">
             {cart.map((i) => {
               const p = stockOf.get(i.productId)
-              const short = p && i.qty > p.stock
+              const short = p && p.trackStock !== false && i.qty > p.stock
               return (
                 <li key={i.productId} className="py-2.5">
                   <div className="flex items-start gap-2">
@@ -220,6 +221,8 @@ function Checkout({ cart, discount, onClose, onDone }: { cart: SaleItem[]; disco
   const [due, setDue] = useState(dayKey(addDays(new Date(), 15)))
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const owed = useLiveQuery(async () => (customerId ? customerBalance(customerId) : 0), [customerId])
+  const limit = customers?.find((c) => c.id === customerId)?.creditLimit
 
   const cashN = cash === '' ? total : Number(cash)
   const change = round2(cashN - total)
@@ -293,6 +296,12 @@ function Checkout({ cart, discount, onClose, onDone }: { cart: SaleItem[]; disco
               <div><label className="label" htmlFor="ck-nc">New customer name</label>
                 <div className="flex gap-2"><input id="ck-nc" className="input" value={newCustomer} onChange={(e) => setNewCustomer(e.target.value)} autoFocus />
                   <button className="btn-ghost shrink-0 px-3" onClick={() => setAddingCustomer(false)}>Cancel</button></div></div>
+            )}
+            {customerId !== '' && !addingCustomer && owed !== undefined && (
+              <p className={`rounded-xl p-2.5 text-sm ${limit && owed + total > limit ? 'bg-red-50 text-red-700' : 'bg-slate-50 text-slate-600'}`}>
+                Current utang: <b>{money(owed)}</b> → after this sale <b>{money(owed + total)}</b>
+                {limit ? (owed + total > limit ? ` · over the ${money(limit)} limit` : ` · limit ${money(limit)}`) : ''}
+              </p>
             )}
             <div><label className="label" htmlFor="ck-d">Pay by</label><input id="ck-d" type="date" className="input" value={due} min={dayKey()} onChange={(e) => setDue(e.target.value)} /></div>
           </>

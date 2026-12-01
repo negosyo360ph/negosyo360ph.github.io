@@ -17,7 +17,7 @@ const METHOD_LABEL: Record<string, string> = { cash: 'Cash', gcash: 'GCash', may
 const METHOD_COLOR: Record<string, string> = { cash: 'bg-brand-600', gcash: 'bg-sky-500', maya: 'bg-emerald-500', bank: 'bg-indigo-500', utang: 'bg-amber-500' }
 
 export default function Dashboard() {
-  const { user } = useSession()
+  const { user, modules } = useSession()
   const stats = useLiveQuery(computeDashboard)
   const productCount = useLiveQuery(() => db.products.count())
   const lastBackup = useLiveQuery(() => getSetting<string | null>('lastBackupAt', null))
@@ -37,7 +37,7 @@ export default function Dashboard() {
           <p className="flex items-center gap-1.5 text-sm text-slate-500"><CalendarDays size={15} /> {longDate(new Date())}</p>
           <h1 className="text-2xl font-bold text-slate-900">{greeting()}, {user.name}!</h1>
         </div>
-        <Link to="/pos" className="btn-primary"><ShoppingCart size={18} /> New sale</Link>
+        {modules.pos && <Link to="/pos" className="btn-primary"><ShoppingCart size={18} /> New sale</Link>}
       </div>
 
       {pwa.canInstall && !pwa.installed && (
@@ -65,7 +65,7 @@ export default function Dashboard() {
           sub={<span className={`inline-flex items-center gap-0.5 font-medium ${diff >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
             {diff >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}{moneyShort(Math.abs(diff))} vs yesterday · {stats.todayCount} txn
           </span>} />
-        <Stat label="Sales this month" value={moneyShort(stats.monthSales)} icon={<TrendingUp size={17} />} tone="blue" sub={`${stats.monthCount} transactions`} />
+        <Stat label="Sales this month" value={moneyShort(stats.monthSales)} icon={<TrendingUp size={17} />} tone="blue" sub={`${stats.monthCount} transaction${stats.monthCount === 1 ? '' : 's'}`} />
         {showProfit ? (
           <Stat label="Est. profit this month" value={moneyShort(stats.monthNetProfit)} icon={<PiggyBank size={17} />} tone={stats.monthNetProfit >= 0 ? 'green' : 'red'}
             sub={`Gross ${moneyShort(stats.monthGrossProfit)} − expenses`} />
@@ -74,8 +74,8 @@ export default function Dashboard() {
         )}
         <Stat label="Expenses this month" value={moneyShort(stats.monthExpenses)} icon={<Receipt size={17} />} tone="red" sub={`${money(stats.todayExpenses)} today`} />
         <Stat label="Cash on hand" value={money(stats.cashOnHand)} icon={<Wallet size={17} />} tone="brand" sub="Expected in the drawer" />
-        <Stat label="Customer utang" value={money(stats.utangOutstanding)} icon={<HandCoins size={17} />} tone="amber"
-          sub={<>{stats.utangCustomers} customers{stats.utangOverdue > 0 && <> · <span className="font-semibold text-red-600">{stats.utangOverdue} overdue</span></>}</>} />
+        {modules.utang && <Stat label="Customer utang" value={money(stats.utangOutstanding)} icon={<HandCoins size={17} />} tone="amber"
+          sub={<>{stats.utangCustomers} customer{stats.utangCustomers === 1 ? '' : 's'}{stats.utangOverdue > 0 && <> · <span className="font-semibold text-red-600">{stats.utangOverdue} overdue</span></>}</>} />}
         {showProfit && <Stat label="Gross profit today" value={money(stats.todayGrossProfit)} icon={<PiggyBank size={17} />} tone="green" sub="Sales minus product cost" />}
         <Stat label="Low-stock items" value={String(stats.lowStock.length)} icon={<Boxes size={17} />} tone={stats.lowStock.length ? 'red' : 'slate'} sub={showProfit ? `Stock value ${moneyShort(stats.inventoryValue)}` : 'Need restocking'} />
       </div>
