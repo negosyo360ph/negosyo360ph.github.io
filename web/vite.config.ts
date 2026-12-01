@@ -11,7 +11,7 @@ function offlineServiceWorker(): Plugin {
     apply: 'build',
     generateBundle(_opts, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'))
-      const publicFiles = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png']
+      const publicFiles = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'donate/gcash-20.jpg', 'donate/gcash-50.jpg', 'donate/gcash-100.jpg']
       const precache = ['./', ...files.map((f) => './' + f), ...publicFiles.map((f) => './' + f)]
       const version = Date.now().toString(36)
       const template = readFileSync('src/sw-template.js', 'utf8')

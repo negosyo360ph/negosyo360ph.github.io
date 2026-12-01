@@ -12,6 +12,7 @@ import { can } from '../lib/auth'
 import { usePwa } from '../lib/pwa'
 import { exportBackup } from '../lib/backup'
 import { Badge, Card, Empty, SectionTitle, Stat } from '../components/ui'
+import { SupportNudge } from '../components/Support'
 
 const METHOD_LABEL: Record<string, string> = { cash: 'Cash', gcash: 'GCash', maya: 'Maya', bank: 'Bank transfer', utang: 'Utang' }
 const METHOD_COLOR: Record<string, string> = { cash: 'bg-brand-600', gcash: 'bg-sky-500', maya: 'bg-emerald-500', bank: 'bg-indigo-500', utang: 'bg-amber-500' }
@@ -57,6 +58,8 @@ export default function Dashboard() {
           <button className="btn bg-amber-600 text-white hover:bg-amber-700" onClick={exportBackup}><Download size={16} /> Back up now</button>
         </Card>
       )}
+
+      {user.role === 'owner' && <SupportNudge />}
 
       {productCount === 0 && <QuickStart />}
 

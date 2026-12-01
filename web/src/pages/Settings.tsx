@@ -7,6 +7,7 @@ import { db, getSetting, logAudit, setSetting, type Role } from '../db'
 import { useSession, type Business } from '../lib/session'
 import { defaultModules, getType, MODULE_INFO, type ModuleKey } from '../lib/businessTypes'
 import { TypePicker } from '../components/TypePicker'
+import { SupportCard } from '../components/Support'
 import { can, changePin, createUser, isValidPin } from '../lib/auth'
 import { exportBackup, parseBackup, restoreBackup, summarize, wipeAllData, type BackupFile } from '../lib/backup'
 import { loadSampleData } from '../lib/seed'
@@ -27,6 +28,7 @@ export default function Settings() {
         {isOwner && <ModulesCard />}
         <UsersCard />
         <StorageCard />
+        <SupportCard />
         {isOwner && <DangerCard />}
       </div>
     </div>

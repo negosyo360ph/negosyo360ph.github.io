@@ -14,7 +14,7 @@ export const fileBase = (business: string, r: Report) => `${slug(business)}-${sl
 type Bridge = { saveBase64?: (n: string, b: string, m: string) => string; saveFile?: unknown; printHtml?: (t: string, h: string) => void }
 const android = () => (window as unknown as { N360Android?: Bridge }).N360Android
 
-async function saveBlob(name: string, blob: Blob): Promise<string> {
+export async function saveBlob(name: string, blob: Blob): Promise<string> {
   const bridge = android()
   if (bridge?.saveFile) {
     if (!bridge.saveBase64) return 'Update the Negosyo360 app to save PDF and Excel files on this phone.'
