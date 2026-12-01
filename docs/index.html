@@ -47,13 +47,25 @@ nav a{color:var(--ink-2);font-weight:600;font-size:14px;text-decoration:none}
 .lead{font-size:18px;color:var(--ink-2);max-width:52ch;margin:16px 0 24px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .small{font-size:13px;color:var(--ink-2);margin-top:12px}
-.phone{justify-self:center;width:250px;background:var(--ink);border-radius:38px;padding:9px;box-shadow:0 30px 60px -22px rgba(18,64,106,.55)}
-.phone img{display:block;width:100%;border-radius:30px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.shots figure{margin:0}.shots img{width:100%;border-radius:22px;border:6px solid var(--ink);display:block}.shots figcaption{font-weight:700;margin-top:10px;text-align:center}
+/* Realistic phone frame: 390x844 screen (status bar + app), titanium-style bezel, side buttons, notch */
+.dev{container-type:inline-size;width:100%}
+.device{position:relative;padding:3.6cqw;border-radius:16.5cqw;background:linear-gradient(155deg,#4a505a 0%,#1d2126 35%,#0d0f12 100%);box-shadow:inset 0 0 0 .5cqw #6b727d,inset 0 0 0 1.4cqw #0b0d10,0 9cqw 16cqw -7cqw rgba(15,23,42,.55),0 4cqw 7cqw -4cqw rgba(15,23,42,.4)}
+.device::before{content:"";position:absolute;left:-.9cqw;top:24%;width:1cqw;height:7%;border-radius:1cqw 0 0 1cqw;background:#2c3138;box-shadow:0 12cqw 0 #2c3138}
+.device::after{content:"";position:absolute;right:-.9cqw;top:30%;width:1cqw;height:11%;border-radius:0 1cqw 1cqw 0;background:#2c3138}
+.screen{position:relative;border-radius:13cqw;overflow:hidden;background:#fff}
+.sbar{display:flex;align-items:center;justify-content:space-between;aspect-ratio:390/47;padding:0 7.5cqw 0 9cqw;background:#fff;color:#0f172a;font:600 4.1cqw/1 -apple-system,"SF Pro Text","Inter",sans-serif;letter-spacing:-.02em}
+.sbar svg{height:3.4cqw;width:auto;display:block;fill:currentColor}
+.sbar .ic{display:flex;gap:1.4cqw;align-items:center}
+.island{position:absolute;left:50%;top:2.6cqw;transform:translateX(-50%);width:30cqw;height:8.6cqw;border-radius:5cqw;background:#000}
+.screen img{display:block;width:100%;height:auto}
+.hero .dev{max-width:300px;justify-self:center}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);align-items:start}
+.shots figure{margin:0}
+.shots figcaption{font-weight:700;margin-top:14px;text-align:center}
 .types{display:flex;flex-wrap:wrap;gap:8px}.types span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px}
 .types b{display:block;width:100%;margin:10px 0 2px;color:var(--brand);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.badges span{background:#fff;border:1px solid var(--line);color:#0f766e;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}.badges span.hot{background:#f59e0b;border-color:#f59e0b;color:#1c1917}
-@media (max-width:900px){.shots{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .phone .s{background:var(--bg);border-radius:28px;padding:16px 13px;display:flex;flex-direction:column;gap:9px;font-size:12px}
 .phone .big{background:var(--brand);color:#fff;border-radius:16px;padding:13px}
 .phone .big b{font-family:var(--display);font-size:24px;display:block}
@@ -102,7 +114,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
     <p class="small">Android app or any laptop browser · your data stays on your device</p>
   </div>
-  <div class="phone"><img src="img/dashboard.jpg" alt="Negosyo360 dashboard showing sales today, profit, cash on hand and customer utang" width="585" height="1266"></div>
+  <div class="dev"><div class="device"><div class="screen"><div class="sbar"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div><i class="island"></i><img src="img/dashboard.jpg" alt="Negosyo360 dashboard showing sales today, profit, cash on hand and customer utang" width="780" height="1594"></div></div></div>
 </div></div>
 
 <section id="features"><div class="wrap">
@@ -123,10 +135,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="alt"><div class="wrap">
   <div class="sec-head"><h2>See it in action</h2><p>Real screens from the app, with sample store data.</p></div>
   <div class="shots">
-    <figure><img src="img/pos.jpg" alt="Payment screen with cash, GCash, Maya, bank and utang" loading="lazy" width="585" height="1266"><figcaption>Sell in seconds</figcaption></figure>
-    <figure><img src="img/utang.jpg" alt="Customer utang balance and payment history" loading="lazy" width="585" height="1266"><figcaption>No more lost utang</figcaption></figure>
-    <figure><img src="img/reports.jpg" alt="Sales report with PDF, Excel and CSV export" loading="lazy" width="585" height="1266"><figcaption>Reports in one tap</figcaption></figure>
-    <figure><img src="img/dashboard.jpg" alt="Dashboard with today's numbers" loading="lazy" width="585" height="1266"><figcaption>Your numbers, daily</figcaption></figure>
+    <figure><div class="dev"><div class="device"><div class="screen"><div class="sbar"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div><i class="island"></i><img src="img/pos.jpg" alt="Payment screen with cash, GCash, Maya, bank and utang" width="780" height="1594" loading="lazy"></div></div></div><figcaption>Sell in seconds</figcaption></figure>
+    <figure><div class="dev"><div class="device"><div class="screen"><div class="sbar"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div><i class="island"></i><img src="img/utang.jpg" alt="Customer utang balance and payment history" width="780" height="1594" loading="lazy"></div></div></div><figcaption>No more lost utang</figcaption></figure>
+    <figure><div class="dev"><div class="device"><div class="screen"><div class="sbar"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div><i class="island"></i><img src="img/reports.jpg" alt="Sales report with PDF, Excel and CSV export" width="780" height="1594" loading="lazy"></div></div></div><figcaption>Reports in one tap</figcaption></figure>
+    <figure><div class="dev"><div class="device"><div class="screen"><div class="sbar"><span>9:41</span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".45"/></svg></span></div><i class="island"></i><img src="img/dashboard.jpg" alt="Dashboard with today's numbers" width="780" height="1594" loading="lazy"></div></div></div><figcaption>Your numbers, daily</figcaption></figure>
   </div>
 </div></section>
 
