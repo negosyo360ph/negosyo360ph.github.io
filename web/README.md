@@ -6,7 +6,7 @@ Free, offline-first business manager for Filipino MSMEs. ₱0 to build, host, an
 ## Stack (all free / open source)
 React + TypeScript + Vite · Tailwind CSS · Lucide icons · Recharts · IndexedDB via Dexie.js ·
 our own service worker for offline/PWA · local PIN accounts · JSON file backup.
-Hosted on Firebase Hosting (negosyo360.web.app) and GitHub Pages (negosyo360ph.github.io), both free. No server, no cloud database, no paid APIs.
+Hosted on GitHub Pages. No server, no cloud database, no paid APIs.
 
 ## Develop
 ```

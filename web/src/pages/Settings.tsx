@@ -8,6 +8,7 @@ import { useSession, type Business } from '../lib/session'
 import { defaultModules, getType, MODULE_INFO, type ModuleKey } from '../lib/businessTypes'
 import { TypePicker } from '../components/TypePicker'
 import { SupportCard } from '../components/Support'
+import { SafetyCard } from '../components/SafetyCard'
 import { can, changePin, createUser, isValidPin } from '../lib/auth'
 import { exportBackup, parseBackup, restoreBackup, summarize, wipeAllData, type BackupFile } from '../lib/backup'
 import { loadSampleData } from '../lib/seed'
@@ -23,6 +24,7 @@ export default function Settings() {
       <h1 className="text-2xl font-bold text-slate-900">Settings & Backup</h1>
       <div className="grid gap-5 lg:grid-cols-2">
         <BackupCard />
+        <SafetyCard />
         <InstallCard />
         {isOwner && <BusinessCard />}
         {isOwner && <ModulesCard />}
