@@ -1,6 +1,6 @@
 /* Negosyo360 offline engine — generated at build time. No paid services. */
-const VERSION = 'n360-mx4pbcut'
-const PRECACHE = ["./","./assets/index-oY6D2QqZ.js","./assets/browser-Di9vXCiL.js","./assets/browser-xkvo-hqm.js","./assets/html2canvas-IFULl28I.js","./assets/index.es-2qvjnYyS.js","./assets/jspdf.es.min-CRYFAS6H.js","./assets/jspdf.plugin.autotable-CZfN-A3H.js","./assets/purify.es-BQJV6A36.js","./assets/index-DfTvGZEf.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./donate/gcash-20.jpg","./donate/gcash-50.jpg","./donate/gcash-100.jpg"]
+const VERSION = 'n360-mx4rdkzz'
+const PRECACHE = ["./","./assets/index-F6I0qGu5.js","./assets/browser-Di9vXCiL.js","./assets/browser-xkvo-hqm.js","./assets/html2canvas-CRlHWTVV.js","./assets/index.es-D_CjyOXf.js","./assets/jspdf.es.min-COOYyXLi.js","./assets/jspdf.plugin.autotable-CZfN-A3H.js","./assets/purify.es-BQJV6A36.js","./assets/index-DfTvGZEf.css","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./icons/apple-touch-icon.png","./donate/gcash-20.jpg","./donate/gcash-50.jpg","./donate/gcash-100.jpg"]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(PRECACHE)))

@@ -68,5 +68,5 @@ jobs:
             (allow "Install unknown apps" for your browser or file manager when asked).
             Data is saved on the phone and works offline. Use Settings & Backup to keep a copy.
 
-            Only download Negosyo360 from negosyo360ph.github.io or this GitHub page.
+            Only download Negosyo360 from negosyo360.web.app or this GitHub page.
             SHA-256 of Negosyo360.apk: `${{ env.APK_SHA256 }}`

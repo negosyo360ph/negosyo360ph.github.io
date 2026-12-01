@@ -7,7 +7,7 @@ import { requestPersistentStorage } from './db'
 
 // Refuse to run inside another website's frame (protects against click-jacking tricks).
 if (window.top !== window.self) {
-  document.body.textContent = 'For your security, open Negosyo360 directly at negosyo360ph.github.io/app'
+  document.body.textContent = 'For your security, open Negosyo360 directly at negosyo360.web.app/app'
   throw new Error('Framed')
 }
 
