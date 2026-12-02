@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  BarChart3, Boxes, CloudOff, HandCoins, LayoutDashboard, Lock, Menu, Receipt, RefreshCw, Settings, ShoppingCart, Truck, Users, X,
+  BarChart3, BookOpen, Boxes, CloudOff, HandCoins, LayoutDashboard, Lock, Menu, Receipt, RefreshCw, Settings, ShoppingCart, Truck, Users, X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useSession } from '../lib/session'
@@ -60,7 +60,8 @@ export default function Shell() {
         </div>
       </div>
       <nav className="flex flex-col gap-1">{nav.map((n) => link(n.to, n.label, n.icon))}</nav>
-      <button onClick={lock} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"><Lock size={19} /> Lock app</button>
+      <a href="https://negosyo360.web.app/guide/" target="_blank" rel="noopener noreferrer" className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"><BookOpen size={19} /> User guide</a>
+      <button onClick={lock} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"><Lock size={19} /> Lock app</button>
       <p className="px-3 text-[11px] text-slate-400">Negosyo360 · Free & offline</p>
     </div>
   )

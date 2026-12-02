@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
-  CheckCircle2, Download, LayoutGrid, FileUp, HardDrive, KeyRound, Monitor, Smartphone, Sparkles, Store, Trash2, UserPlus, Users, WifiOff,
+  BookOpen, CheckCircle2, Download, LayoutGrid, FileUp, HardDrive, KeyRound, Monitor, Smartphone, Sparkles, Store, Trash2, UserPlus, Users, WifiOff,
 } from 'lucide-react'
 import { db, getSetting, logAudit, setSetting, type Role } from '../db'
 import { useSession, type Business } from '../lib/session'
@@ -21,7 +21,10 @@ export default function Settings() {
   const isOwner = can.manageSettings(user.role)
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-slate-900">Settings & Backup</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-slate-900">Settings & Backup</h1>
+        <a className="btn-soft" href="https://negosyo360.web.app/guide/" target="_blank" rel="noopener noreferrer"><BookOpen size={18} /> User guide</a>
+      </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <BackupCard />
         <SafetyCard />
